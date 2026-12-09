@@ -39,6 +39,24 @@ describe("About", () => {
     ]);
   });
 
+  it("renders no Verify links when verifyUrl is unset", () => {
+    render(<About />);
+    expect(screen.queryByRole("link", { name: /verify/i })).toBeNull();
+  });
+
+  it("renders a safe Verify link only for certifications with verifyUrl", () => {
+    const certs = site.certifications.map((c, i) =>
+      i === 0 ? { ...c, verifyUrl: "https://example.com/verify/1" } : c,
+    );
+    render(<About certifications={certs} />);
+    const links = screen.getAllByRole("link", { name: /verify/i });
+    expect(links).toHaveLength(1);
+    expect(links[0]).toHaveAttribute("href", "https://example.com/verify/1");
+    expect(links[0]).toHaveAttribute("target", "_blank");
+    expect(links[0]).toHaveAttribute("rel", "noopener noreferrer");
+    expect(links[0]).toHaveAccessibleName(/Cybersecurity.*new tab/i);
+  });
+
   it("renders no images", () => {
     const { container } = render(<About />);
     expect(container.querySelector("img")).toBeNull();
