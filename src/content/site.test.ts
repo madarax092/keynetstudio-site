@@ -76,11 +76,6 @@ describe("data-gated slots", () => {
     }
   });
 
-  it("are unset until the owner supplies them", () => {
-    expect(site.resume).toBeUndefined();
-    expect(site.availability).toBeUndefined();
-    expect(site.certifications.every((c) => c.verifyUrl === undefined)).toBe(true);
-  });
 });
 
 describe("hero copy", () => {

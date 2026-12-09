@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/content/site";
-import { personJsonLd } from "./jsonLd";
+import { personJsonLd, personJsonLdScript } from "./jsonLd";
 import { siteUrl } from "./siteUrl";
 
 describe("personJsonLd", () => {
@@ -22,5 +22,24 @@ describe("personJsonLd", () => {
     expect(json).not.toContain(user);
     expect(json).not.toContain(domain);
     expect(json).not.toMatch(/\w@\w|mailto|tel:|telephone|"email"/i);
+  });
+
+  it("script content has no '<' yet parses back to the same data", () => {
+    const script = personJsonLdScript();
+    expect(script).not.toContain("<");
+    expect(JSON.parse(script)).toEqual(personJsonLd());
+  });
+
+  it("escapes '<' as the six characters \\u003c", () => {
+    const orig = site.links.github;
+    site.links.github = "https://x.test/</script>";
+    try {
+      const script = personJsonLdScript();
+      expect(script).not.toContain("<");
+      expect(script).toContain("\\u003c/script>");
+      expect(JSON.parse(script).sameAs).toContain("https://x.test/</script>");
+    } finally {
+      site.links.github = orig;
+    }
   });
 });

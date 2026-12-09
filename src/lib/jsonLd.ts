@@ -19,3 +19,8 @@ export function personJsonLd() {
     sameAs,
   };
 }
+
+/** JSON for the ld+json script body; every "<" is written as the six characters <. */
+export function personJsonLdScript(): string {
+  return JSON.stringify(personJsonLd()).replace(/</g, "\\u003c");
+}

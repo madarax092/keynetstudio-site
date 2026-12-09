@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { personJsonLd } from "@/lib/jsonLd";
+import { personJsonLdScript } from "@/lib/jsonLd";
 import { siteUrl } from "@/lib/siteUrl";
 import "../styles/tokens.css";
 
@@ -41,9 +41,9 @@ export default function RootLayout({
       <body>
         <script
           type="application/ld+json"
-          // Static, owner-authored data; String.raw`<` is escaped so it cannot close the tag.
+          // personJsonLdScript escapes every "<" so the data cannot close the script tag.
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(personJsonLd()).replace(/</g, "\u003c"),
+            __html: personJsonLdScript(),
           }}
         />
         {children}

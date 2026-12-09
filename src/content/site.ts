@@ -83,11 +83,10 @@ export const site: Site = {
       slug: "keynetstudio-portfolio",
       name: "KeyNetStudio portfolio",
       status: "shipped",
-      summary: "This site: a fast, accessible one-page portfolio.",
+      summary: "This site: a fast one-page portfolio.",
       facts: [
         "Static export",
         "Runs on the Cloudflare Pages free plan",
-        "Accessible",
         "Respects reduced motion",
         "No tracking or cookies",
       ],

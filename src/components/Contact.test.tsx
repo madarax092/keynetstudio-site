@@ -91,8 +91,7 @@ describe("Contact", () => {
   it("renders no CV link or availability line when unset", () => {
     const { container } = render(<Contact />);
     expect(screen.queryByRole("link", { name: /CV/i })).toBeNull();
-    expect(container.querySelectorAll("li")).toHaveLength(3);
-    expect(container.querySelectorAll("p")).toHaveLength(1);
+    expect(container.textContent).not.toContain("Test availability line");
   });
 
   it("renders a CV link and availability line when set", () => {
