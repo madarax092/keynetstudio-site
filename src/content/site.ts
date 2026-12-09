@@ -6,6 +6,8 @@ export type Project = {
   facts: string[];
   stack: string[];
   repoUrl?: string;
+  /** Visual used when there are no screenshots. Defaults to "badge". */
+  visual?: "diagram" | "badge";
   screenshots: { src: string; alt: string }[];
 };
 
@@ -13,6 +15,8 @@ export type Certification = {
   name: string;
   issuer: "Certiport";
   date: string;
+  /** Optional https credential-verification link. Renders a "Verify" link only when set. */
+  verifyUrl?: string;
 };
 
 export type About = {
@@ -26,6 +30,10 @@ export type Site = {
   tagline: string;
   subline: string;
   about: About;
+  /** Optional CV. Renders a "Download CV" link in Contact only when set. */
+  resume?: { href: string; label?: string };
+  /** Optional one-line availability note, shown in Contact only when set. */
+  availability?: string;
   projects: Project[];
   certifications: Certification[];
   skills: Record<string, string[]>;
@@ -68,6 +76,24 @@ export const site: Site = {
       ],
       stack: ["Flutter", "Dart", "Firebase"],
       repoUrl: "https://github.com/madarax092/kilotap",
+      visual: "diagram",
+      screenshots: [],
+    },
+    {
+      slug: "keynetstudio-portfolio",
+      name: "KeyNetStudio portfolio",
+      status: "shipped",
+      summary: "This site: a fast, accessible one-page portfolio.",
+      facts: [
+        "Static export",
+        "Runs on the Cloudflare Pages free plan",
+        "Accessible",
+        "Respects reduced motion",
+        "No tracking or cookies",
+      ],
+      stack: ["Next.js", "React", "TypeScript"],
+      repoUrl: "https://github.com/madarax092/keynetstudio-site",
+      visual: "badge",
       screenshots: [],
     },
   ],

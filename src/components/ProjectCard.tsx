@@ -1,4 +1,5 @@
 import type { Project } from "@/content/site";
+import { Logo } from "./Logo";
 import styles from "./Projects.module.css";
 import shared from "./Section.module.css";
 
@@ -7,8 +8,38 @@ const STATUS_LABEL: Record<Project["status"], string> = {
   shipped: "Shipped",
 };
 
+// Labels come only from the confirmed KiloTap facts.
+const DIAGRAM_LABEL =
+  "Diagram of the KiloTap Flutter mobile app. A seller app, where sellers book scrap pickups, and a buyer and collector app, where buyers and collectors accept them, both connect to a Firebase backend.";
+
+function Diagram() {
+  return (
+    <div className={styles.diagramWrap}>
+      <p className={styles.diagramCaption} aria-hidden="true">
+        Flutter mobile app
+      </p>
+      <div className={styles.diagram} role="img" aria-label={DIAGRAM_LABEL}>
+        <div className={styles.node}>
+          <span className={styles.nodeTitle}>Seller app</span>
+          <span className={styles.nodeNote}>Sellers book scrap pickups</span>
+        </div>
+        <span className={`${styles.arrow} ${styles.arrowIn}`} aria-hidden="true" />
+        <div className={`${styles.node} ${styles.nodeCore}`}>
+          <span className={styles.nodeTitle}>Firebase</span>
+          <span className={styles.nodeNote}>Backend</span>
+        </div>
+        <span className={`${styles.arrow} ${styles.arrowOut}`} aria-hidden="true" />
+        <div className={styles.node}>
+          <span className={styles.nodeTitle}>Buyer / collector app</span>
+          <span className={styles.nodeNote}>Buyers and collectors accept them</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ProjectCard({ project }: { project: Project }) {
-  const { name, status, summary, facts, stack, repoUrl, screenshots } = project;
+  const { name, status, summary, facts, stack, repoUrl, screenshots, visual = "badge" } = project;
   return (
     <article className={styles.card}>
       <div className={styles.visual}>
@@ -21,10 +52,11 @@ export function ProjectCard({ project }: { project: Project }) {
               </div>
             ))}
           </div>
+        ) : visual === "diagram" ? (
+          <Diagram />
         ) : (
-          <div className={styles.placeholder}>
-            <span className={styles.placeholderName}>{name}</span>
-            <span className={styles.placeholderNote}>Screenshots coming soon</span>
+          <div className={styles.badgePanel}>
+            <Logo variant="lockup" size={72} className={styles.badgeLogo} />
           </div>
         )}
       </div>

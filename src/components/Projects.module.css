@@ -7,37 +7,99 @@
   box-sizing: border-box;
 }
 
+.card + .card {
+  margin-top: 32px;
+}
+
 .visual {
   background: var(--ink);
   border-bottom: 1px solid var(--line);
   padding: 24px;
 }
 
-.placeholder {
-  min-height: 280px;
+.diagramWrap {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  text-align: center;
-  background: var(--surface);
-  border: 1px dashed var(--line);
-  border-radius: 12px;
-  padding: 24px;
+  gap: 16px;
 }
 
-.placeholderName {
-  font-size: clamp(2.5rem, 12vw, 5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+.diagramCaption {
+  margin: 0;
   color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.diagram {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  justify-items: stretch;
+  gap: 8px;
+}
+
+.node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 16px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.nodeCore {
+  border-color: var(--gold-light);
+}
+
+.nodeTitle {
+  color: var(--text);
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
-.placeholderNote {
+.nodeNote {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.arrow {
+  justify-self: center;
+  color: var(--gold-light);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.arrowIn::before {
+  content: "↓";
+}
+
+.arrowOut::before {
+  content: "↑";
+}
+
+.badgePanel {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.badgeLogo {
+  max-width: 100%;
+  height: auto;
 }
 
 .shots {
@@ -134,6 +196,19 @@
 .link:focus-visible {
   outline: 2px solid var(--gold-light);
   outline-offset: 3px;
+}
+
+@media (min-width: 640px) {
+  .diagram {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 12px;
+  }
+  .arrowIn::before {
+    content: "→";
+  }
+  .arrowOut::before {
+    content: "←";
+  }
 }
 
 @media (min-width: 768px) {

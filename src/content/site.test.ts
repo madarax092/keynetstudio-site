@@ -1,16 +1,27 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { site } from "./site";
 import { contrastRatio } from "@/lib/contrast";
 
 describe("site content", () => {
-  it("has exactly the KiloTap project", () => {
-    expect(site.projects).toHaveLength(1);
-    const p = site.projects[0];
-    expect(p.slug).toBe("kilotap");
-    expect(p.status).toBe("in-progress");
-    expect(p.repoUrl).toBe("https://github.com/madarax092/kilotap");
+  it("has exactly the KiloTap and portfolio projects", () => {
+    expect(site.projects).toHaveLength(2);
+    const [k, p] = site.projects;
+    expect(k.slug).toBe("kilotap");
+    expect(k.status).toBe("in-progress");
+    expect(k.repoUrl).toBe("https://github.com/madarax092/kilotap");
+    expect(k.screenshots).toEqual([]);
+    expect(k.visual).toBe("diagram");
+    expect(p.slug).toBe("keynetstudio-portfolio");
+    expect(p.status).toBe("shipped");
+    expect(p.repoUrl).toBe("https://github.com/madarax092/keynetstudio-site");
+    expect(p.stack).toEqual(["Next.js", "React", "TypeScript"]);
     expect(p.screenshots).toEqual([]);
+    expect(p.visual).toBe("badge");
+  });
+
+  it("makes no Lighthouse score claims in projects", () => {
+    expect(JSON.stringify(site.projects)).not.toMatch(/lighthouse/i);
   });
 
   it("lists the five certifications newest first", () => {
@@ -44,6 +55,31 @@ describe("site content", () => {
     expect(site.links.emailParts).toHaveLength(2);
     const [user, domain] = site.links.emailParts;
     expect(JSON.stringify(site)).not.toContain(`${user}@${domain}`);
+  });
+});
+
+describe("data-gated slots", () => {
+  it("resume.href, if set, points to an existing file under public/ (or a valid https URL)", () => {
+    if (!site.resume) return;
+    const { href } = site.resume;
+    if (href.startsWith("/")) {
+      expect(existsSync(`public${href}`)).toBe(true);
+    } else {
+      expect(new URL(href).protocol).toBe("https:");
+    }
+  });
+
+  it("every verifyUrl, if set, is a valid https URL", () => {
+    for (const c of site.certifications) {
+      if (c.verifyUrl === undefined) continue;
+      expect(new URL(c.verifyUrl).protocol).toBe("https:");
+    }
+  });
+
+  it("are unset until the owner supplies them", () => {
+    expect(site.resume).toBeUndefined();
+    expect(site.availability).toBeUndefined();
+    expect(site.certifications.every((c) => c.verifyUrl === undefined)).toBe(true);
   });
 });
 
