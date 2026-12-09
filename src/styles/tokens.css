@@ -1,0 +1,67 @@
+:root {
+  --ink: #111214;
+  --paper: #efebe4;
+  --gold: #a98a57;
+  --gold-light: #c4a574;
+  --line: #26272b;
+  --muted: #9a968d;
+  --text: #ece8e0;
+  --surface: #17181b;
+  /* Sticky nav bar height (rem so it scales with text zoom). Used by the bar, hero and anchor offsets. */
+  --nav-h: 3.5rem;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+}
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--nav-h) + 8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}
+
+/* main is only a programmatic focus target (skip link, tabIndex -1), so no ring on it.
+   The skip link itself stays visible and focusable. */
+main:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--gold-light);
+  text-decoration: none;
+  transform: translateY(-100%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--gold-light);
+  outline-offset: 2px;
+}

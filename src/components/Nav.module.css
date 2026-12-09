@@ -1,0 +1,98 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 22px;
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.wordmark {
+  position: relative;
+  flex: 0 0 auto;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.studio {
+  font-weight: 300;
+  letter-spacing: 3px;
+}
+
+.nav {
+  min-width: 0;
+  /* Safety net only: the four tabs fit without scrolling from 320px up. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.contact {
+  color: var(--gold-light);
+}
+
+@media (max-width: 479px) {
+  .bar {
+    padding: 0 10px;
+    gap: 8px;
+  }
+
+  /* Hidden visually but still read by screen readers ("KeyNet STUDIO"). */
+  .studio {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .tabs {
+    gap: 2px;
+  }
+
+  .tab {
+    padding: 0 6px;
+    font-size: 0.875rem;
+  }
+}
+
+.wordmark:focus-visible,
+.tab:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: -2px;
+}

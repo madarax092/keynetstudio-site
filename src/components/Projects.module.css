@@ -1,0 +1,143 @@
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.visual {
+  background: var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 24px;
+}
+
+.placeholder {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.placeholderName {
+  font-size: clamp(2.5rem, 12vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.placeholderNote {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.shots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.phone {
+  width: min(270px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 8px;
+  background: var(--ink);
+  box-sizing: border-box;
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.body {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.status {
+  display: inline-block;
+  border: 1px solid var(--gold-light);
+  color: var(--gold-light);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.25rem);
+  color: var(--text);
+}
+
+.summary {
+  margin: 0;
+  max-width: 60ch;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.facts {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.stack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stack li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: var(--gold-light);
+  font-size: 0.85rem;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--gold-light);
+  border-radius: 8px;
+  color: var(--gold-light);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+  .body {
+    padding: 40px;
+  }
+}
