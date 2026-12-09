@@ -5,8 +5,10 @@ import shared from "./Section.module.css";
 
 type ContactProps = {
   links?: Site["links"];
-  resume?: Site["resume"];
-  availability?: Site["availability"];
+  /** Defaults to the site's resume; pass null to render no CV link. */
+  resume?: Site["resume"] | null;
+  /** Defaults to the site's availability line; pass null to render none. */
+  availability?: Site["availability"] | null;
 };
 
 export function Contact({

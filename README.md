@@ -158,5 +158,7 @@ Matches section 12 of the design doc and the plan's "Still needed from the owner
 - [x] Tagline, subline and bio wording approved by the owner on 10 December 2026.
 - [x] Logo drawings approved by the owner on 10 December 2026 (`docs/brand-preview.png`).
 - [x] Public email: the owner chose to show the main Gmail address (stored split in `emailParts`; it is assembled in the browser, never written in the page HTML).
+- [x] Availability line and "Part-time IT support" wording approved by the owner on 10 December 2026. No certificate verify links (Certiport issues the credentials).
+- [x] Resume approved by the owner on 10 December 2026 (`public/resume.pdf`, source `resume/resume.html`). To rebuild after editing the HTML: `msedge --headless --no-pdf-header-footer --print-to-pdf=public/resume.pdf resume/resume.html` (any Chromium browser works). Keep phone numbers and the email address out of the PDF, because it is a public file.
 - [ ] Optional: a headshot photo.
 - [ ] Clinic permission, in writing, before any future dental clinic case study.

@@ -89,9 +89,16 @@ describe("Contact", () => {
   });
 
   it("renders no CV link or availability line when unset", () => {
-    const { container } = render(<Contact />);
+    const { container } = render(<Contact resume={null} availability={null} />);
     expect(screen.queryByRole("link", { name: /CV/i })).toBeNull();
+    expect(container.textContent).not.toContain(site.availability ?? "Test availability line");
     expect(container.textContent).not.toContain("Test availability line");
+  });
+
+  it("shows the approved CV and availability from the site content by default", () => {
+    render(<Contact />);
+    expect(screen.getByRole("link", { name: "Download CV" })).toHaveAttribute("href", "/resume.pdf");
+    expect(screen.getByText("Open to remote work, and to on-site roles around Davao City.")).toBeInTheDocument();
   });
 
   it("renders a CV link and availability line when set", () => {

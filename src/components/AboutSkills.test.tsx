@@ -12,7 +12,7 @@ describe("About", () => {
     expect(
       screen.getByText("BS Information Technology, University of Mindanao (Matina Campus), expected 2027"),
     ).toBeInTheDocument();
-    expect(screen.getByText("IT staff (part-time) at a dental clinic")).toBeInTheDocument();
+    expect(screen.getByText("Part-time IT support")).toBeInTheDocument();
     const section = container.querySelector("section");
     expect(section).toHaveAttribute("id", "about");
     expect(section).toHaveAttribute("aria-labelledby");

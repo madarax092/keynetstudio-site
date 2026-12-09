@@ -84,6 +84,17 @@ describe("hero copy", () => {
   });
 });
 
+describe("owner-approved copy", () => {
+  it("describes the job as unnamed part-time IT support and never names the clinic", () => {
+    expect(site.about.role).toBe("Part-time IT support");
+    expect(JSON.stringify(site.about)).not.toMatch(/dental|clinic/i);
+  });
+
+  it("states remote preference and on-site around Davao City, without inventing roles or dates", () => {
+    expect(site.availability).toBe("Open to remote work, and to on-site roles around Davao City.");
+  });
+});
+
 describe("surface token contrast", () => {
   const css = readFileSync("src/styles/tokens.css", "utf8");
   it("defines --surface as #17181b", () => {

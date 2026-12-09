@@ -53,13 +53,17 @@ export const site: Site = {
     heading: "About",
     paragraphs: [
       "I'm an Information Technology student based in Davao City, Philippines.",
-      "Alongside my studies I work part-time in IT at a dental clinic, supporting the clinic's IT.",
+      "Alongside my studies I work part-time in IT support.",
       "My capstone project is KiloTap, a mobile app I'm building with Flutter. I also hold Certiport IT Specialist certifications.",
     ],
     education:
       "BS Information Technology, University of Mindanao (Matina Campus), expected 2027",
-    role: "IT staff (part-time) at a dental clinic",
+    role: "Part-time IT support",
   },
+  // Availability line approved by the owner on 10 December 2026.
+  availability: "Open to remote work, and to on-site roles around Davao City.",
+  // Resume approved by the owner on 10 December 2026. Source: resume/resume.html (no phone, no email).
+  resume: { href: "/resume.pdf" },
   projects: [
     {
       slug: "kilotap",
