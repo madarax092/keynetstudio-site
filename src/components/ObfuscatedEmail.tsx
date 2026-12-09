@@ -7,6 +7,8 @@ type Props = { parts: [string, string] };
 
 const subscribeNever = () => () => {};
 
+const SUBJECT = "Hello from your portfolio";
+
 const FALLBACK = "Email appears here when JavaScript is on. You can also find me on GitHub.";
 
 /**
@@ -36,6 +38,12 @@ export function ObfuscatedEmail({ parts }: Props) {
     <div className={styles.email}>
       {address ? (
         <>
+          <a
+            className={styles.primary}
+            href={`mailto:${address}?subject=${encodeURIComponent(SUBJECT)}`}
+          >
+            Email me
+          </a>
           <a className={styles.emailLink} href={`mailto:${address}`}>
             {address}
           </a>

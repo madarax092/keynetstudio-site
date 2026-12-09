@@ -3,7 +3,17 @@ import { ObfuscatedEmail } from "./ObfuscatedEmail";
 import styles from "./Contact.module.css";
 import shared from "./Section.module.css";
 
-export function Contact({ links = site.links }: { links?: Site["links"] }) {
+type ContactProps = {
+  links?: Site["links"];
+  resume?: Site["resume"];
+  availability?: Site["availability"];
+};
+
+export function Contact({
+  links = site.links,
+  resume = site.resume,
+  availability = site.availability,
+}: ContactProps) {
   return (
     <section id="contact" className={shared.section} aria-labelledby="contact-heading">
       <div className={styles.inner}>
@@ -13,6 +23,7 @@ export function Contact({ links = site.links }: { links?: Site["links"] }) {
         <p className={styles.lead}>
           Want to work together or have a question? Send me a message.
         </p>
+        {availability ? <p className={styles.availability}>{availability}</p> : null}
         <ul className={styles.list} role="list">
           {links.linkedin ? (
             <li className={styles.item}>
@@ -36,6 +47,13 @@ export function Contact({ links = site.links }: { links?: Site["links"] }) {
               GitHub<span className={shared.srOnly}> (opens in a new tab)</span>
             </a>
           </li>
+          {resume?.href ? (
+            <li className={styles.item}>
+              <a className={styles.link} href={resume.href} download>
+                {resume.label ?? "Download CV"}
+              </a>
+            </li>
+          ) : null}
           <li className={styles.item}>
             <ObfuscatedEmail parts={links.emailParts} />
           </li>

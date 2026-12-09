@@ -73,4 +73,36 @@ describe("Contact", () => {
     expect(container.querySelector("form")).toBeNull();
     expect(container.textContent ?? "").not.toMatch(/\+?\d[\d\s().-]{8,}\d/);
   });
+
+  it("has no Email me button in the server output (no-JS state)", () => {
+    const html = renderToString(<Contact />);
+    expect(html).not.toContain("Email me");
+  });
+
+  it("shows a primary Email me link with a prefilled subject after mount", async () => {
+    render(<Contact />);
+    const btn = await screen.findByRole("link", { name: "Email me" });
+    expect(btn).toHaveAttribute(
+      "href",
+      `mailto:${address}?subject=Hello%20from%20your%20portfolio`,
+    );
+  });
+
+  it("renders no CV link or availability line when unset", () => {
+    const { container } = render(<Contact />);
+    expect(screen.queryByRole("link", { name: /CV/i })).toBeNull();
+    expect(container.querySelectorAll("li")).toHaveLength(3);
+    expect(container.querySelectorAll("p")).toHaveLength(1);
+  });
+
+  it("renders a CV link and availability line when set", () => {
+    render(<Contact resume={{ href: "/cv.pdf" }} availability="Test availability line" />);
+    expect(screen.getByRole("link", { name: "Download CV" })).toHaveAttribute("href", "/cv.pdf");
+    expect(screen.getByText("Test availability line")).toBeInTheDocument();
+  });
+
+  it("uses a custom CV label when given", () => {
+    render(<Contact resume={{ href: "/cv.pdf", label: "Resume (PDF)" }} />);
+    expect(screen.getByRole("link", { name: "Resume (PDF)" })).toBeInTheDocument();
+  });
 });
