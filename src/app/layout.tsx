@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { personJsonLd } from "@/lib/jsonLd";
 import { siteUrl } from "@/lib/siteUrl";
 import "../styles/tokens.css";
 
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
     title,
     description,
     images: [
-      { url: "/og-image.png", width: 1200, height: 630, alt: "KeyNetStudio" },
+      { url: "/og-image.png", width: 1200, height: 630, alt: "KeyNetStudio — Kennu Ursabia, web and full-stack developer" },
     ],
   },
   twitter: { card: "summary_large_image" },
@@ -37,7 +38,16 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <script
+          type="application/ld+json"
+          // Static, owner-authored data; String.raw`<` is escaped so it cannot close the tag.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd()).replace(/</g, "\u003c"),
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

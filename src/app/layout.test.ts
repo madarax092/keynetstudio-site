@@ -19,7 +19,7 @@ describe("root metadata", () => {
       title,
       description,
       images: [
-        { url: "/og-image.png", width: 1200, height: 630, alt: "KeyNetStudio" },
+        { url: "/og-image.png", width: 1200, height: 630, alt: "KeyNetStudio — Kennu Ursabia, web and full-stack developer" },
       ],
     });
     expect(metadata.twitter).toEqual({ card: "summary_large_image" });
